@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Reports · Employee Cabs{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">REPORTING</p><h1>Monthly reports</h1><p class="muted">Review transportation activity for the selected month.</p></div></div>
+<form class="search" method="get"><label>Choose month <input type="month" name="month" value="{{ month }}"></label><button class="button">View report</button></form>
+<section class="stats report-stats"><article class="stat"><span>Total trips</span><strong>{{ total }}</strong></article><article class="stat"><span>Completed</span><strong>{{ completed }}</strong></article><article class="stat"><span>Cancelled</span><strong>{{ cancelled }}</strong></article></section>
+<section class="panel"><div class="panel-heading"><h2>Trip details · {{ month }}</h2><button class="button secondary" onclick="window.print()">Print report</button></div>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Employee</th><th>Vehicle</th><th>Time</th><th>Trip type</th><th>Status</th></tr></thead><tbody>
+{% for trip in trips %}<tr><td>{{ trip.trip_date.strftime('%d %b %Y') }}</td><td>{{ trip.employee.name }}</td><td>{{ trip.cab.vehicle_number }}</td><td>{{ trip.pickup_time }}</td><td>{{ trip.trip_type }}</td><td>{{ trip.status }}</td></tr>{% else %}<tr><td colspan="6" class="empty">No trips recorded for this month.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

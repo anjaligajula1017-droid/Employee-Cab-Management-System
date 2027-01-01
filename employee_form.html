@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if employee else 'Add' }} Employee · Employee Cabs{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">EMPLOYEE DETAILS</p><h1>{{ 'Edit employee' if employee else 'Add employee' }}</h1><p class="muted">Enter the employee's contact and commute information.</p></div></div>
+<section class="panel form-panel"><form method="post" class="form grid-form">
+<label>Full name<input name="name" required value="{{ employee.name if employee else '' }}"></label>
+<label>Employee ID<input name="employee_code" required value="{{ employee.employee_code if employee else '' }}" placeholder="EMP001"></label>
+<label>Phone number<input name="phone" required value="{{ employee.phone if employee else '' }}"></label>
+<label>Email (optional)<input type="email" name="email" value="{{ employee.email if employee else '' }}"></label>
+<label>Shift<select name="shift" required>{% for s in ['Morning','Afternoon','Night','Rotational'] %}<option {% if employee and employee.shift == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
+<label>Pickup location<input name="pickup_location" required value="{{ employee.pickup_location if employee else '' }}"></label>
+<label class="wide">Drop location<input name="drop_location" required value="{{ employee.drop_location if employee else '' }}"></label>
+<div class="form-actions wide"><a class="button secondary" href="{{ url_for('employees') }}">Cancel</a><button class="button primary">Save employee</button></div>
+</form></section>
+{% endblock %}

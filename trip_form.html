@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Schedule a Cab · Employee Cabs{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">NEW JOURNEY</p><h1>Schedule a cab</h1><p class="muted">Assign an available cab to an employee.</p></div></div>
+<section class="panel form-panel">
+{% if not employees or not cabs %}<div class="alert warning">Before scheduling, add at least one employee and one available cab.</div>{% endif %}
+<form method="post" class="form grid-form">
+<label class="wide">Employee<select name="employee_id" required>{% for e in employees %}<option value="{{ e.id }}">{{ e.name }} ({{ e.employee_code }}) · {{ e.shift }} shift</option>{% endfor %}</select></label>
+<label>Cab<select name="cab_id" required>{% for c in cabs %}<option value="{{ c.id }}">{{ c.vehicle_number }} · {{ c.driver_name }}</option>{% endfor %}</select></label>
+<label>Trip date<input type="date" name="trip_date" min="{{ today }}" value="{{ today }}" required></label>
+<label>Pickup time<input type="time" name="pickup_time" required></label>
+<label>Trip type<select name="trip_type"><option>Pickup</option><option>Drop</option></select></label>
+<label class="wide">Notes (optional)<textarea name="notes" rows="3" placeholder="Additional information"></textarea></label>
+<div class="form-actions wide"><a class="button secondary" href="{{ url_for('trips') }}">Cancel</a><button class="button primary" {% if not employees or not cabs %}disabled{% endif %}>Create schedule</button></div>
+</form></section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Schedules · Employee Cabs{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">OPERATIONS</p><h1>Cab Schedules</h1><p class="muted">View trips and update their progress.</p></div><a class="button primary" href="{{ url_for('add_trip') }}">+ Schedule a cab</a></div>
+<form class="search" method="get"><label>Filter by date <input type="date" name="date" value="{{ selected_date }}"></label><button class="button">Filter</button><a href="{{ url_for('trips') }}">Show all</a></form>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Date / Time</th><th>Employee</th><th>Pickup → Drop</th><th>Cab / Driver</th><th>Trip</th><th>Status</th></tr></thead><tbody>
+{% for trip in trips %}<tr><td>{{ trip.trip_date.strftime('%d %b %Y') }}<small class="block">{{ trip.pickup_time }}</small></td><td><strong>{{ trip.employee.name }}</strong><small class="block">{{ trip.employee.employee_code }}</small></td><td>{{ trip.employee.pickup_location }} → {{ trip.employee.drop_location }}</td><td>{{ trip.cab.vehicle_number }}<small class="block">{{ trip.cab.driver_name }}</small></td><td>{{ trip.trip_type }}</td><td><form method="post" action="{{ url_for('update_trip_status', item_id=trip.id) }}" class="status-form"><select name="status" aria-label="Trip status">{% for s in ['Scheduled','In Progress','Completed','Cancelled'] %}<option {% if trip.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button class="tiny-button">Update</button></form></td></tr>{% else %}<tr><td colspan="6" class="empty">No schedules found.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

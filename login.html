@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Admin Login · Employee Cabs{% endblock %}
+{% block content %}
+<section class="login-card">
+  <div class="logo">🚕</div>
+  <h1>Admin Login</h1>
+  <p class="muted">Sign in to manage employee transportation.</p>
+  <form method="post" class="form">
+    <label>Username<input name="username" required autocomplete="username" placeholder="Enter admin username"></label>
+    <label>Password<input type="password" name="password" required autocomplete="current-password" placeholder="Enter password"></label>
+    <button class="primary full">Login</button>
+  </form>
+  <p class="small muted">Admin account is created using the setup instructions in README.md.</p>
+</section>
+{% endblock %}
